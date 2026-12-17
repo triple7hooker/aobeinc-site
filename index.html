@@ -4,32 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AOBE Incorporated</title>
-<meta name="description" content="AOBE Incorporated — Footwear, Apparel, Stats, Publishing. Enter the store.">
+<meta name="description" content="AOBE Incorporated — Footwear, Apparel, Stats, Publishing. The AOBE cleat is coming soon. Enter the store.">
 <link rel="icon" type="image/png" href="aobe-logo-gold.png">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html, body { height: 100%; }
-
   body {
     background: #05070d;
-    background: radial-gradient(ellipse at 50% 38%, #0d1524 0%, #05070d 62%);
+    background: radial-gradient(ellipse at 50% 30%, #0d1524 0%, #05070d 62%);
     color: #ffffff;
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     text-align: center;
-    padding: 32px 20px 24px;
+    padding: 40px 20px 28px;
   }
 
   .logo {
     width: min(520px, 86vw);
     height: auto;
     display: block;
+    margin: 0 auto;
   }
 
   h1 {
@@ -73,8 +67,66 @@
 
   .enter:active { transform: translateY(0); }
 
+  .cleat {
+    max-width: 880px;
+    margin: 84px auto 0;
+    border-top: 1px solid #22314a;
+    padding-top: 56px;
+  }
+
+  .cleat .kicker {
+    font-size: clamp(13px, 3.4vw, 16px);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #f5b800;
+    font-weight: 700;
+  }
+
+  .cleat h2 {
+    margin-top: 14px;
+    font-size: clamp(28px, 6.8vw, 46px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+
+  .cleat .sub {
+    margin: 16px auto 0;
+    max-width: 560px;
+    font-size: clamp(15px, 3.8vw, 18px);
+    line-height: 1.55;
+    color: #c3cedd;
+  }
+
+  .shot {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    margin: 34px auto 0;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .shot.tall { max-width: 420px; }
+
+  .facts {
+    margin: 30px auto 0;
+    font-size: clamp(13px, 3.4vw, 15px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9aa7b8;
+    line-height: 2;
+  }
+
   footer {
-    margin-top: 56px;
+    margin-top: 64px;
     font-size: 13px;
     letter-spacing: 0.06em;
     color: #6b7686;
@@ -86,6 +138,27 @@
   <h1>AOBE Incorporated</h1>
   <p class="lines">Footwear &middot; Apparel &middot; Stats &middot; Publishing</p>
   <a class="enter" href="https://the-standard-athletics.printify.me">Enter the Store</a>
+
+  <section class="cleat">
+    <p class="kicker">The AOBE Cleat</p>
+    <h2>Coming soon to a football field near you</h2>
+    <p class="sub">Designed by a coach who has stood on the sideline for years. An open lattice plate that springs back every step, spiral studs that bite and let go clean, and the A&Omega;BE name down the heel where everybody can read it.</p>
+
+    <div class="shot">
+      <img src="cleat-purple.jpg" alt="AOBE cleat — white body, purple lattice plate, four views">
+    </div>
+
+    <div class="shot tall">
+      <img src="cleat-gold.jpg" alt="AOBE cleat — black and white bodies on the gold plate">
+    </div>
+
+    <div class="shot">
+      <img src="cleat-colors.jpg" alt="AOBE cleat — all color combinations: black or white body, seven plate colors">
+    </div>
+
+    <p class="facts">Black or white body &middot; Seven plate colors &middot; Fourteen combinations</p>
+  </section>
+
   <footer>&copy; 2026 AOBE Incorporated &middot; Laporte, Colorado</footer>
 </body>
 </html>
