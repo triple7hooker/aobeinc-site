@@ -143,7 +143,17 @@
      state takes the sign over with the feed's exact words and
      the red badge, and the greeting returns when the feed
      clears. The bar starts hidden and only appears once the
-     feed answers — if the fetch fails, there is no bar at all. */
+     feed answers — if the fetch fails, there is no bar at all.
+     Tone: the feed also carries the Stats sign's owner tone
+     switch ("tone": true/false). When the sign changes INTO a
+     test state the tone sounds either way (a test has to prove
+     the sound works); into AMBER/weather it sounds only when
+     the switch is on; the greeting never sounds. It is a
+     generated two-tone buzz (660/880 Hz, never the EAS pair),
+     fired once per takeover — not on every re-poll — and only
+     after the visitor has clicked, tapped, or typed, because
+     browsers block audio before that. If audio is blocked,
+     the bar looks and acts exactly as it did without it. */
   .billboard { background: linear-gradient(180deg,#ffe066 0%,#ffc933 55%,#f5a300 100%);
     color:#0070f0; font-weight:900;
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -186,9 +196,27 @@
   var i=b.querySelector('.bb-in');var m=b.querySelector('.bb-mid');
   var LEADS={amber:'\u26a0 AMBER ALERT',weather:'\u26a0 WEATHER ALERT',test:'\u26a0 TEST'};
   var GREETING='Merry Christmas and God Bless. Stay tuned, 2027 is going to be a big year.';
-  var timers=[],current='';
+  var timers=[],current='',prevState='';
   function clearTimers(){for(var k=0;k<timers.length;k++)clearTimeout(timers[k]);timers=[];}
   function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function bbToneShouldPlay(kind,toneOn){return kind==='test'||(!!toneOn&&(kind==='amber'||kind==='weather'));}
+  var bbCtx=null,bbArmed=false;
+  function bbArmTone(){try{var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;if(!bbCtx){bbCtx=new AC();}
+  if(bbCtx.state==='suspended'){bbCtx.resume();}
+  if(bbCtx.state==='running'){bbArmed=true;}}catch(e){}}
+  if(window.addEventListener){['pointerdown','keydown','touchstart'].forEach(
+  function(ev){window.addEventListener(ev,bbArmTone,{passive:true});});}
+  function bbPlayTone(){if(!bbArmed||!bbCtx||bbCtx.state!=='running')return;
+  try{var t0=bbCtx.currentTime+0.02;var step=0.2;
+  for(var k=0;k<10;k++){var f=(k%2===0)?660:880;var s=t0+k*step;
+  [1,1.012].forEach(function(mul,idx){var o=bbCtx.createOscillator();
+  var g=bbCtx.createGain();o.type='sawtooth';o.frequency.value=f*mul;
+  g.gain.setValueAtTime(0.0001,s);
+  g.gain.exponentialRampToValueAtTime(idx===0?0.20:0.10,s+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,s+step-0.02);
+  o.connect(g);g.connect(bbCtx.destination);
+  o.start(s);o.stop(s+step);});}}catch(e){}}
   function startCycle(){clearTimers();
   if(window.matchMedia&&
   matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -217,6 +245,9 @@
   var key=state+'|'+text;
   if(key===current&&!b.hidden)return;
   current=key;
+  if(state!==prevState){
+  if(bbToneShouldPlay(state,!!(data&&data.tone)))bbPlayTone();
+  prevState=state;}
   b.className='billboard'+(state!=='message'?' bb-'+state:'');
   i.textContent='';
   var lead=LEADS[state];
