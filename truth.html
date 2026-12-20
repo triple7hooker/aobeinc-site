@@ -7,124 +7,71 @@
 <meta name="description" content="The Truth: Bible study with an AI guide — King James Version with Strong's numbers. Study Room $7.77 a month or $77 a year.">
 <link rel="icon" type="image/png" href="aobe-logo-gold.png">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #05070d;
-    background: radial-gradient(ellipse at 50% 30%, #0d1524 0%, #05070d 62%);
-    color: #ffffff;
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    min-height: 100vh; text-align: center; padding: 40px 20px 28px;
-  }
-  footer {
-    margin-top: 64px; font-size: 13px;
-    letter-spacing: 0.06em; color: #6b7686;
-  }
+  @font-face { font-family:'Barlow Condensed'; src:url('fonts/barlow-condensed-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'Barlow Condensed'; src:url('fonts/barlow-condensed-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#05070d; }
+  body { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; color:#fff;
+    display:flex; flex-direction:column; min-height:100vh; }
+  .frame { padding:14px 14px 0; }
+  .topbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+    max-width:1180px; margin:10px auto 14px; }
+  .topbar a { flex:1 1 auto; min-width:104px; padding:10px 8px; min-height:44px;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid #f5b800; border-radius:9px; color:#ffd94d;
+    background:rgba(245,184,0,0.06);
+    font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    font-size:clamp(15px,2.2vw,20px); letter-spacing:.1em; text-transform:uppercase;
+    text-decoration:none; text-align:center;
+    transition:transform .15s ease, background .15s ease; }
+  .topbar a:hover,.topbar a:focus { background:rgba(245,184,0,.18); transform:translateY(-2px); }
+  .topbar a.on { background:linear-gradient(180deg,#ffd94d 0%,#f5b800 100%);
+    color:#131313; box-shadow:0 6px 24px rgba(245,184,0,.35); }
+  .poster { position:relative; flex:1 1 auto; width:100%;
+    background-size:cover; background-position:center center; background-repeat:no-repeat;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    text-align:center; overflow:hidden;
+    padding:clamp(18px,4vh,54px) clamp(16px,4vw,64px) clamp(20px,4vh,48px); }
+  .poster::before { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(3,5,10,.58) 0%, rgba(3,5,10,.10) 30%, rgba(3,5,10,.08) 55%, rgba(3,5,10,.72) 100%); }
+  .poster > * { position:relative; z-index:1; }
+  .p-top { display:flex; flex-direction:column; align-items:center; }
+  .p-logo { width:min(300px,58vw); height:auto;
+    filter:drop-shadow(0 8px 26px rgba(0,0,0,.85)); }
+  .kicker { margin-top:clamp(10px,2vh,22px);
+    font-family:'Barlow Condensed',sans-serif; font-weight:600;
+    font-size:clamp(16px,2.6vw,26px); letter-spacing:.34em; text-transform:uppercase;
+    color:#ffd94d; text-shadow:0 2px 14px rgba(0,0,0,.9); }
+  h1.pname { margin-top:6px; font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    font-size:clamp(72px,13.5vw,196px); line-height:.92; letter-spacing:.015em;
+    text-transform:uppercase; text-shadow:0 6px 34px rgba(0,0,0,.88), 0 2px 6px rgba(0,0,0,.9); }
+  .promise { margin-top:clamp(8px,1.6vh,18px);
+    font-family:'Barlow Condensed',sans-serif; font-weight:600;
+    font-size:clamp(28px,4.6vw,58px); line-height:1.08; letter-spacing:.02em;
+    color:#ffe9a8; text-shadow:0 4px 24px rgba(0,0,0,.9), 0 1px 4px rgba(0,0,0,.95);
+    max-width:1050px; }
+  .p-bottom { display:flex; flex-direction:column; align-items:center; }
+  .facts { font-family:'Barlow Condensed',sans-serif; font-weight:600;
+    font-size:clamp(19px,3vw,34px); letter-spacing:.14em; text-transform:uppercase;
+    line-height:1.5; color:#fff; text-shadow:0 3px 16px rgba(0,0,0,.95), 0 1px 4px rgba(0,0,0,1); }
+  .facts .gold { color:#ffd94d; }
+  .go { display:inline-block; margin-top:clamp(16px,3vh,30px);
+    padding:clamp(18px,2.6vh,28px) clamp(38px,6vw,72px);
+    background:linear-gradient(180deg,#ffd94d 0%,#f5a300 100%); color:#131313;
+    font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    font-size:clamp(26px,4.4vw,44px); letter-spacing:.09em; text-transform:uppercase;
+    text-decoration:none; border-radius:14px; border:3px solid #ffe9a8;
+    box-shadow:0 14px 44px rgba(0,0,0,.65), 0 0 0 4px rgba(0,0,0,.25);
+    transition:transform .15s ease, box-shadow .15s ease; }
+  .go:hover,.go:focus { transform:translateY(-3px) scale(1.02);
+    box-shadow:0 20px 54px rgba(0,0,0,.7), 0 0 34px rgba(245,184,0,.55); }
+  .backhome { display:inline-block; margin-top:16px; color:#e8eef7;
+    font-size:14px; letter-spacing:.16em; text-transform:uppercase;
+    text-decoration:none; font-weight:700; text-shadow:0 2px 10px rgba(0,0,0,1); }
+  .backhome:hover { color:#ffd94d; }
+  .fineprint { margin-top:8px; font-size:12px; letter-spacing:.06em; color:rgba(232,238,247,.85);
+    text-shadow:0 1px 8px rgba(0,0,0,1); }
 
-  .topbar {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    justify-content: center; max-width: 1080px;
-    margin: 6px auto 34px;
-  }
-  .topbar a {
-    flex: 1 1 auto; min-width: 118px;
-    padding: 15px 10px; min-height: 54px;
-    display: flex; align-items: center; justify-content: center;
-    border: 2px solid #f5b800; border-radius: 10px;
-    color: #ffd94d; background: rgba(245,184,0,0.06);
-    font-size: clamp(14px, 2.6vw, 18px); font-weight: 800;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    text-decoration: none; text-align: center;
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-  .topbar a:hover, .topbar a:focus {
-    background: rgba(245,184,0,0.18); transform: translateY(-2px);
-  }
-  .topbar a.on {
-    background: linear-gradient(180deg, #ffd94d 0%, #f5b800 100%);
-    color: #131313; box-shadow: 0 6px 24px rgba(245,184,0,0.35);
-  }
-
-
-  .flyer { max-width: 880px; margin: 10px auto 0; }
-  .flyer .kicker {
-    font-size: clamp(14px, 3vw, 18px); letter-spacing: 0.3em;
-    text-transform: uppercase; font-weight: 700;
-  }
-  .flyer h1.big {
-    margin-top: 12px; letter-spacing: 0.03em;
-    font-size: clamp(44px, 10vw, 96px); font-weight: 900;
-    line-height: 1.02; text-transform: uppercase;
-  }
-  .flyer .tag {
-    margin-top: 16px; font-size: clamp(22px, 5vw, 36px);
-    font-weight: 800; line-height: 1.25;
-  }
-  .flyer .body {
-    margin: 22px auto 0; max-width: 640px;
-    font-size: clamp(17px, 3.8vw, 21px); line-height: 1.6; color: #d7e0ee;
-  }
-  .flyer .facts {
-    margin: 26px auto 0; font-size: clamp(14px, 3vw, 17px);
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: #9aa7b8; line-height: 2.1; font-weight: 700;
-  }
-  .flyer .art {
-    margin: 30px auto 0; max-width: 560px;
-    border-radius: 14px; overflow: hidden;
-    box-shadow: 0 16px 48px rgba(0,0,0,0.55);
-    border: 3px solid rgba(245,184,0,0.5);
-  }
-  .flyer .art img { width: 100%; height: auto; display: block; }
-  .flyer .art.hero-art { max-width: 880px; border-width: 4px; }
-  .flyer .brand-crown { width: min(360px, 78vw); height: auto; display: block; margin: 30px auto 0; }
-  .panel {
-    margin: 30px auto 0; max-width: 680px; border-radius: 14px;
-    padding: 30px 26px; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
-  }
-  .panel p {
-    font-size: clamp(18px, 4vw, 24px); line-height: 1.5; font-weight: 700;
-  }
-  .go {
-    display: inline-block; margin-top: 40px;
-    padding: 22px 54px; min-height: 72px;
-    background: linear-gradient(180deg, #ffd94d 0%, #f5b800 100%);
-    color: #131313; font-size: clamp(20px, 4.8vw, 26px);
-    font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
-    text-decoration: none; border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(245,184,0,0.35);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .go:hover, .go:focus { transform: translateY(-2px);
-    box-shadow: 0 12px 36px rgba(245,184,0,0.45); }
-  .backhome {
-    display: inline-block; margin-top: 26px; color: #9aa7b8;
-    font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
-    text-decoration: none; font-weight: 700;
-  }
-  .backhome:hover { color: #ffd94d; }
-
-  /* AOBE Alert billboard (Dec 17, 2026): the same sign that runs
-     on AOBE Stats, watching https://aobestats.com/billboard.json.
-     Same gold/blue look, same logo bookends, same flash / run /
-     sit-still pacing (ported from the Stats sign). Randy split
-     the messages: Stats keeps its own owner message; THIS sign's
-     own message is "Merry Christmas and God Bless. Stay tuned, 2027 is going to be a big year.", shown
-     whenever the feed is in its normal state. The feed is used
-     ONLY for alert/test states — an AMBER, weather, or test
-     state takes the sign over with the feed's exact words and
-     the red badge, and the greeting returns when the feed
-     clears. The bar starts hidden and only appears once the
-     feed answers — if the fetch fails, there is no bar at all.
-     Tone: the feed also carries the Stats sign's owner tone
-     switch ("tone": true/false). When the sign changes INTO a
-     test state the tone sounds either way (a test has to prove
-     the sound works); into AMBER/weather it sounds only when
-     the switch is on; the greeting never sounds. It is a
-     generated two-tone buzz (660/880 Hz, never the EAS pair),
-     fired once per takeover — not on every re-poll — and only
-     after the visitor has clicked, tapped, or typed, because
-     browsers block audio before that. If audio is blocked,
-     the bar looks and acts exactly as it did without it. */
   .billboard { background: linear-gradient(180deg,#ffe066 0%,#ffc933 55%,#f5a300 100%);
     color:#0070f0; font-weight:900;
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -132,7 +79,7 @@
     letter-spacing:.01em; overflow:hidden;
     border-bottom: 3px solid #b97e00; border-radius: 10px;
     display:flex; align-items:stretch; padding:0;
-    margin: 0 auto 34px; max-width: 880px; text-align: center; }
+    margin: 0 auto; max-width: 880px; text-align: center; }
   .billboard[hidden] { display: none; }
   .billboard .bb-logo { background:#000; object-fit:contain;
     align-self:stretch; flex:0 1 auto;
@@ -161,6 +108,7 @@
 </style>
 </head>
 <body>
+  <div class="frame">
   <div class="billboard" id="aobe-billboard" hidden><img class="bb-logo" src="https://aobestats.com/aobe-alert-logo.webp" alt="AOBE Alert" onerror="this.remove()"><span class="bb-mid"><span class="bb-in"></span></span><img class="bb-logo" src="https://aobestats.com/aobe-alert-logo.webp" alt="" aria-hidden="true" onerror="this.remove()"></div>
     <script>
   (function(){var b=document.getElementById('aobe-billboard');if(!b)return;
@@ -243,7 +191,6 @@
   setInterval(load,60000);
   })();
   </script>
-
   <nav class="topbar" aria-label="AOBE businesses">
     <a href="index.html">HOME</a>
     <a href="right-load.html">THE RIGHT LOAD</a>
@@ -254,23 +201,23 @@
     <a href="serve.html">SERVE</a>
     <a href="send.html">SEND</a>
   </nav>
+  </div>
 
-  <section class="flyer">
-    <p class="kicker" style="color:#ffd94d">A Jesus Swag Ministry &middot; Bible Study</p>
-    <h1 class="big" style="color:#ffe9a8">The<br>Truth</h1>
-    <p class="tag">Read the Word. Understand the Word.</p>
-    <img class="brand-crown" src="aobe-logo-gold.png" alt="AΩBE — gold claw logo">
-    <div class="art hero-art"><img src="truth-poster.webp" alt="The Truth poster — an open Bible in warm lamplight with coffee on a study table"></div>
-    <p class="body">Bible study with a patient AI guide at your side &mdash; the King James Version with Strong&rsquo;s numbers, so every word can be traced back to the original language. Ask your questions, go as deep as you want, any hour of the day or night.</p>
-    <div class="panel" style="background:linear-gradient(180deg,#3a2c07 0%,#241b04 100%);color:#ffe9a8">
-      <p>&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo; &mdash; Psalm 119:105</p>
+  <main class="poster" style="background-image:url('poster-truth.webp')" role="img" aria-label="An open Bible glowing on a rocky overlook at sunrise above a valley">
+    <div class="p-top">
+      <img class="p-logo" src="aobe-logo-gold.png" alt="AΩBE — gold claw logo">
+      <p class="kicker">A Jesus Swag Ministry · Bible Study</p>
+      <h1 class="pname" style="color:#ffe9a8">The<br>Truth</h1>
+      <p class="promise">Read the Word. Understand the Word.</p>
     </div>
-    <p class="facts">Study Room $7.77 a month &middot; or $77 a year<br>King James Version &middot; Strong&rsquo;s numbers</p>
-
-    <a class="go" href="https://777thetruth.com">Enter The Truth &#8594;</a>
-  <p><a class="backhome" href="index.html">&#8592; All of AOBE &mdash; back to the front door</a></p>
-  </section>
-
-  <footer>&copy; 2026 AOBE Incorporated &middot; Laporte, Colorado</footer>
+    <div class="p-bottom">
+      <p class="facts"><span class="gold">King James Version · Strong&rsquo;s numbers</span><br>
+          Study Room $7.77 a month · Or $77 a year<br>
+          &ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo; — Psalm 119:105</p>
+      <a class="go" href="https://777thetruth.com">Enter The Truth &#8594;</a>
+      <p><a class="backhome" href="index.html">&#8592; All of AOBE — back to the front door</a></p>
+      <p class="fineprint">&copy; 2026 AOBE Incorporated · Laporte, Colorado</p>
+    </div>
+  </main>
 </body>
 </html>
