@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AOBE Incorporated</title>
-<meta name="description" content="AOBE Incorporated — Footwear, Apparel, Stats, Publishing. The AOBE cleat is coming soon. Enter the store.">
+<meta name="description" content="AOBE Incorporated — the front door. The Right Load, AOBE Stats, The Truth, AOBE Publishing, AOBE Alert, AOBE Serve, AOBE Send, and the AOBE cleat.">
 <link rel="icon" type="image/png" href="aobe-logo-gold.png">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -58,6 +58,54 @@
     border-radius: 10px;
     box-shadow: 0 6px 24px rgba(245, 184, 0, 0.28);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+
+  .topbar {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; max-width: 1080px;
+    margin: 6px auto 34px;
+  }
+  .topbar a {
+    flex: 1 1 auto; min-width: 118px;
+    padding: 15px 10px; min-height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #f5b800; border-radius: 10px;
+    color: #ffd94d; background: rgba(245,184,0,0.06);
+    font-size: clamp(14px, 2.6vw, 18px); font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; text-align: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .topbar a:hover, .topbar a:focus {
+    background: rgba(245,184,0,0.18); transform: translateY(-2px);
+  }
+  .topbar a.on {
+    background: linear-gradient(180deg, #ffd94d 0%, #f5b800 100%);
+    color: #131313; box-shadow: 0 6px 24px rgba(245,184,0,0.35);
+  }
+
+  .grid {
+    display: grid; gap: 18px; max-width: 1080px; margin: 54px auto 0;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .card {
+    display: block; text-decoration: none; color: #ffffff;
+    border: 2px solid #22314a; border-radius: 14px; overflow: hidden;
+    background: #0a1120; text-align: left;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover, .card:focus { transform: translateY(-3px); border-color: #f5b800; }
+  .card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+  .card .pad { padding: 22px 22px 26px; }
+  .card h3 {
+    font-size: clamp(24px, 4.6vw, 32px); font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;
+  }
+  .card p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: #c3cedd; }
+  .card .tap {
+    display: inline-block; margin-top: 14px; color: #ffd94d;
+    font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px;
   }
 
   .enter:hover, .enter:focus {
@@ -272,10 +320,76 @@
   setInterval(load,60000);
   })();
   </script>
+  <nav class="topbar" aria-label="AOBE businesses">
+    <a class="on" href="index.html">HOME</a>
+    <a href="right-load.html">THE RIGHT LOAD</a>
+    <a href="stats.html">STATS</a>
+    <a href="truth.html">THE TRUTH</a>
+    <a href="publishing.html">PUBLISHING</a>
+    <a href="alert.html">ALERT</a>
+    <a href="serve.html">SERVE</a>
+    <a href="send.html">SEND</a>
+  </nav>
   <img class="logo" src="aobe-logo-gold.png" alt="AOBE — gold emblem">
   <h1>AOBE Incorporated</h1>
-  <p class="lines">Footwear &middot; Apparel &middot; Stats &middot; Publishing</p>
+  <p class="lines">One company &middot; Every business below is ours</p>
+  <p style="margin:18px auto 0;max-width:620px;font-size:clamp(16px,3.8vw,19px);line-height:1.55;color:#c3cedd">AOBE Incorporated is the front door. Tap a button up top, or pick a flyer below &mdash; each one is a whole page about that business, with one big button that takes you straight there.</p>
   <a class="enter" href="https://the-standard-athletics.printify.me">Enter the Store</a>
+
+
+  <div class="grid">
+    <a class="card" href="right-load.html">
+      <img src="right-load-poster.webp" alt="The Right Load poster">
+      <span class="pad" style="display:block">
+        <h3 style="color:#ffffff">The Right Load</h3>
+        <p>The driver-first load board. $40 a month flat, everything included.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+    <a class="card" href="stats.html">
+      <img src="stats-poster.jpg" alt="AOBE Stats poster">
+      <span class="pad" style="display:block">
+        <h3 style="color:#5ea2ff">AOBE Stats</h3>
+        <p>Free live scores &amp; stats. Educated bets, not educated guesses.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+    <a class="card" href="truth.html">
+      <span class="pad" style="display:block">
+        <h3 style="color:#ffe9a8">The Truth</h3>
+        <p>Bible study with an AI guide &mdash; KJV with Strong&rsquo;s numbers.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+    <a class="card" href="publishing.html">
+      <span class="pad" style="display:block">
+        <h3 style="color:#ffffff">AOBE Publishing</h3>
+        <p>The Works &mdash; your book published for $499 flat. Not one dime taken.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+    <a class="card" href="alert.html">
+      <span class="pad" style="display:block">
+        <h3 style="color:#ffd94d">AOBE Alert</h3>
+        <p>The website sign that stands watch. It can not fail. Patent pending.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+    <a class="card" href="serve.html">
+      <span class="pad" style="display:block">
+        <h3 style="color:#c9a7ff">AOBE Serve</h3>
+        <p>Church &amp; league volunteer scheduling. We serve the ones who serve.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+    <a class="card" href="send.html">
+      <span class="pad" style="display:block">
+        <h3 style="color:#ffffff">AOBE Send</h3>
+        <p>Your own bulk email &mdash; 50,000 sends, $19.77 a month, no meter.</p>
+        <span class="tap">See the flyer &#8594;</span>
+      </span>
+    </a>
+  </div>
 
   <section class="cleat">
     <p class="kicker">The AOBE Cleat</p>

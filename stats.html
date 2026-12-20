@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AOBE Stats — AOBE Incorporated</title>
+<meta name="description" content="AOBE Stats: free live scores and stats for NFL, college football, NBA, college basketball and UFC. Educated bets, not educated guesses.">
+<link rel="icon" type="image/png" href="aobe-logo-gold.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05070d;
+    background: radial-gradient(ellipse at 50% 30%, #0d1524 0%, #05070d 62%);
+    color: #ffffff;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh; text-align: center; padding: 40px 20px 28px;
+  }
+  footer {
+    margin-top: 64px; font-size: 13px;
+    letter-spacing: 0.06em; color: #6b7686;
+  }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; max-width: 1080px;
+    margin: 6px auto 34px;
+  }
+  .topbar a {
+    flex: 1 1 auto; min-width: 118px;
+    padding: 15px 10px; min-height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #f5b800; border-radius: 10px;
+    color: #ffd94d; background: rgba(245,184,0,0.06);
+    font-size: clamp(14px, 2.6vw, 18px); font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; text-align: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .topbar a:hover, .topbar a:focus {
+    background: rgba(245,184,0,0.18); transform: translateY(-2px);
+  }
+  .topbar a.on {
+    background: linear-gradient(180deg, #ffd94d 0%, #f5b800 100%);
+    color: #131313; box-shadow: 0 6px 24px rgba(245,184,0,0.35);
+  }
+
+
+  .flyer { max-width: 880px; margin: 10px auto 0; }
+  .flyer .kicker {
+    font-size: clamp(14px, 3vw, 18px); letter-spacing: 0.3em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .flyer h1.big {
+    margin-top: 12px; letter-spacing: 0.03em;
+    font-size: clamp(44px, 10vw, 96px); font-weight: 900;
+    line-height: 1.02; text-transform: uppercase;
+  }
+  .flyer .tag {
+    margin-top: 16px; font-size: clamp(22px, 5vw, 36px);
+    font-weight: 800; line-height: 1.25;
+  }
+  .flyer .body {
+    margin: 22px auto 0; max-width: 640px;
+    font-size: clamp(17px, 3.8vw, 21px); line-height: 1.6; color: #d7e0ee;
+  }
+  .flyer .facts {
+    margin: 26px auto 0; font-size: clamp(14px, 3vw, 17px);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: #9aa7b8; line-height: 2.1; font-weight: 700;
+  }
+  .flyer .art {
+    margin: 30px auto 0; max-width: 560px;
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.55);
+    border: 3px solid rgba(245,184,0,0.5);
+  }
+  .flyer .art img { width: 100%; height: auto; display: block; }
+  .panel {
+    margin: 30px auto 0; max-width: 680px; border-radius: 14px;
+    padding: 30px 26px; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+  }
+  .panel p {
+    font-size: clamp(18px, 4vw, 24px); line-height: 1.5; font-weight: 700;
+  }
+  .go {
+    display: inline-block; margin-top: 40px;
+    padding: 22px 54px; min-height: 72px;
+    background: linear-gradient(180deg, #ffd94d 0%, #f5b800 100%);
+    color: #131313; font-size: clamp(20px, 4.8vw, 26px);
+    font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(245,184,0,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .go:hover, .go:focus { transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(245,184,0,0.45); }
+  .backhome {
+    display: inline-block; margin-top: 26px; color: #9aa7b8;
+    font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; font-weight: 700;
+  }
+  .backhome:hover { color: #ffd94d; }
+
+  /* AOBE Alert billboard (Dec 17, 2026): the same sign that runs
+     on AOBE Stats, watching https://aobestats.com/billboard.json.
+     Same gold/blue look, same logo bookends, same flash / run /
+     sit-still pacing (ported from the Stats sign). Randy split
+     the messages: Stats keeps its own owner message; THIS sign's
+     own message is "Merry Christmas and God Bless. Stay tuned, 2027 is going to be a big year.", shown
+     whenever the feed is in its normal state. The feed is used
+     ONLY for alert/test states — an AMBER, weather, or test
+     state takes the sign over with the feed's exact words and
+     the red badge, and the greeting returns when the feed
+     clears. The bar starts hidden and only appears once the
+     feed answers — if the fetch fails, there is no bar at all.
+     Tone: the feed also carries the Stats sign's owner tone
+     switch ("tone": true/false). When the sign changes INTO a
+     test state the tone sounds either way (a test has to prove
+     the sound works); into AMBER/weather it sounds only when
+     the switch is on; the greeting never sounds. It is a
+     generated two-tone buzz (660/880 Hz, never the EAS pair),
+     fired once per takeover — not on every re-poll — and only
+     after the visitor has clicked, tapped, or typed, because
+     browsers block audio before that. If audio is blocked,
+     the bar looks and acts exactly as it did without it. */
+  .billboard { background: linear-gradient(180deg,#ffe066 0%,#ffc933 55%,#f5a300 100%);
+    color:#0070f0; font-weight:900;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(20px, 4.6vw, 32px); line-height:1.22;
+    letter-spacing:.01em; overflow:hidden;
+    border-bottom: 3px solid #b97e00; border-radius: 10px;
+    display:flex; align-items:stretch; padding:0;
+    margin: 0 auto 34px; max-width: 880px; text-align: center; }
+  .billboard[hidden] { display: none; }
+  .billboard .bb-logo { background:#000; object-fit:contain;
+    align-self:stretch; flex:0 1 auto;
+    width: clamp(72px, 19vw, 190px); min-width:56px; }
+  .billboard .bb-mid { flex:1 1 auto; min-width:0; overflow:hidden;
+    text-align:center; padding: 14px 10px; }
+  .billboard .bb-in { display:inline-block; white-space:nowrap;
+    will-change: transform; }
+  .billboard.bb-run .bb-in {
+    transform: translateX(calc(-1 * var(--bbshift, 0px)));
+    transition: transform var(--bbdur, 6s) linear; }
+  .billboard.bb-flash { animation: bbflash 2.9s linear 1; }
+  .billboard .bb-lead { background:#b00020; color:#ffffff;
+    border-radius:6px; padding:1px 10px; margin-right:4px;
+    white-space:nowrap; }
+  .billboard.bb-amber, .billboard.bb-weather, .billboard.bb-test {
+    border-bottom: 4px solid #b00020; }
+  .billboard.bb-amber.bb-flash, .billboard.bb-weather.bb-flash,
+  .billboard.bb-test.bb-flash { animation-duration: 2.2s; }
+  @keyframes bbflash {
+    0% { opacity:1; } 12% { opacity:.1; } 24% { opacity:1; }
+    36% { opacity:.1; } 48% { opacity:1; } 60% { opacity:.1; }
+    72% { opacity:1; } 84% { opacity:.1; } 96%, 100% { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .billboard, .billboard .bb-in { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+  <div class="billboard" id="aobe-billboard" hidden><img class="bb-logo" src="https://aobestats.com/aobe-alert-logo.webp" alt="AOBE Alert" onerror="this.remove()"><span class="bb-mid"><span class="bb-in"></span></span><img class="bb-logo" src="https://aobestats.com/aobe-alert-logo.webp" alt="" aria-hidden="true" onerror="this.remove()"></div>
+    <script>
+  (function(){var b=document.getElementById('aobe-billboard');if(!b)return;
+  var i=b.querySelector('.bb-in');var m=b.querySelector('.bb-mid');
+  var LEADS={amber:'\u26a0 AMBER ALERT',weather:'\u26a0 WEATHER ALERT',test:'\u26a0 TEST'};
+  var GREETING='Merry Christmas and God Bless. Stay tuned, 2027 is going to be a big year.';
+  var timers=[],current='',prevState='';
+  function clearTimers(){for(var k=0;k<timers.length;k++)clearTimeout(timers[k]);timers=[];}
+  function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function bbToneShouldPlay(kind,toneOn){return kind==='test'||(!!toneOn&&(kind==='amber'||kind==='weather'));}
+  var bbCtx=null,bbArmed=false;
+  function bbArmTone(){try{var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;if(!bbCtx){bbCtx=new AC();}
+  if(bbCtx.state==='suspended'){bbCtx.resume();}
+  if(bbCtx.state==='running'){bbArmed=true;}}catch(e){}}
+  if(window.addEventListener){['pointerdown','keydown','touchstart'].forEach(
+  function(ev){window.addEventListener(ev,bbArmTone,{passive:true});});}
+  function bbPlayTone(){if(!bbArmed||!bbCtx||bbCtx.state!=='running')return;
+  try{var t0=bbCtx.currentTime+0.02;var step=0.2;
+  for(var k=0;k<10;k++){var f=(k%2===0)?660:880;var s=t0+k*step;
+  [1,1.012].forEach(function(mul,idx){var o=bbCtx.createOscillator();
+  var g=bbCtx.createGain();o.type='sawtooth';o.frequency.value=f*mul;
+  g.gain.setValueAtTime(0.0001,s);
+  g.gain.exponentialRampToValueAtTime(idx===0?0.20:0.10,s+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,s+step-0.02);
+  o.connect(g);g.connect(bbCtx.destination);
+  o.start(s);o.stop(s+step);});}}catch(e){}}
+  function startCycle(){clearTimers();
+  if(window.matchMedia&&
+  matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var words=(i.textContent||'').trim().split(/\s+/).filter(Boolean).length;
+  var hold=10000+Math.round(words/2.5)*1000;
+  var over=i.offsetWidth-((m?m.clientWidth:b.clientWidth)-20);
+  var shift=0,dur=0;
+  b.classList.remove('bb-run');
+  if(over>0){shift=over+10;dur=Math.max(4000,Math.round(shift/35)*1000);
+  (m||b).style.textAlign='left';
+  b.style.setProperty('--bbshift',shift+'px');
+  b.style.setProperty('--bbdur',(dur/1000)+'s');}
+  function flash(){b.classList.remove('bb-run');void b.offsetWidth;
+  b.classList.add('bb-flash');later(run,2900);}
+  function run(){b.classList.remove('bb-flash');
+  if(shift>0){void b.offsetWidth;b.classList.add('bb-run');}
+  later(flash,dur+hold);}
+  flash();}
+  function render(data){
+  var state=(data&&data.state)||'message';
+  var text;
+  if(state==='amber'||state==='weather'||state==='test'){
+  text=((data&&data.text)||'').replace(/^\s+|\s+$/g,'');}
+  else{state='message';text=GREETING;}
+  if(!text){b.hidden=true;clearTimers();current='';return;}
+  var key=state+'|'+text;
+  if(key===current&&!b.hidden)return;
+  current=key;
+  if(state!==prevState){
+  if(bbToneShouldPlay(state,!!(data&&data.tone)))bbPlayTone();
+  prevState=state;}
+  b.className='billboard'+(state!=='message'?' bb-'+state:'');
+  i.textContent='';
+  var lead=LEADS[state];
+  if(lead&&text.indexOf(lead)===0){
+  var s=document.createElement('span');s.className='bb-lead';
+  s.textContent=lead;i.appendChild(s);
+  i.appendChild(document.createTextNode(
+  ' '+text.slice(lead.length).replace(/^\s+/,'')));}
+  else{i.appendChild(document.createTextNode(text));}
+  b.hidden=false;
+  requestAnimationFrame(function(){requestAnimationFrame(startCycle);});}
+  function load(){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var to=ctl?setTimeout(function(){ctl.abort();},8000):null;
+  fetch('https://aobestats.com/billboard.json',
+  {signal:ctl?ctl.signal:undefined})
+  .then(function(r){if(!r.ok)throw new Error('bad status');return r.json();})
+  .then(function(d){if(to)clearTimeout(to);render(d);})
+  .catch(function(){if(to)clearTimeout(to);
+  if(!current)b.hidden=true;});}
+  load();
+  setInterval(load,60000);
+  })();
+  </script>
+
+  <nav class="topbar" aria-label="AOBE businesses">
+    <a href="index.html">HOME</a>
+    <a href="right-load.html">THE RIGHT LOAD</a>
+    <a class="on" href="stats.html">STATS</a>
+    <a href="truth.html">THE TRUTH</a>
+    <a href="publishing.html">PUBLISHING</a>
+    <a href="alert.html">ALERT</a>
+    <a href="serve.html">SERVE</a>
+    <a href="send.html">SEND</a>
+  </nav>
+
+  <section class="flyer">
+    <p class="kicker" style="color:#5ea2ff">AOBE Incorporated &middot; Sports Stats</p>
+    <h1 class="big" style="color:#5ea2ff">AOBE<br>Stats</h1>
+    <p class="tag">&ldquo;Educated bets, not educated guesses.&rdquo;</p>
+    <p class="body">Live scores and real stats, free &mdash; NFL, college football, NBA, college basketball, and UFC, with full tale-of-the-tape on fight day. The numbers a sharp player actually looks at, on one fast board.</p>
+    <div class="panel" style="background:linear-gradient(180deg,#0b2a5e 0%,#071a3d 100%);color:#cfe4ff">
+      <p>Not a betting site. AOBE Stats takes no bets &mdash; it just shows you the truth in the numbers.</p>
+    </div>
+    <p class="facts">Free &middot; Live scores &amp; stats<br>NFL &middot; NCAAF &middot; NBA &middot; NCAAB &middot; UFC</p>
+<div class="art"><img src="stats-poster.jpg" alt="AOBE Stats Week 15 poster — the big game lineup"></div>
+    <a class="go" href="https://aobestats.com">Enter AOBE Stats &#8594;</a>
+  <p><a class="backhome" href="index.html">&#8592; All of AOBE &mdash; back to the front door</a></p>
+  </section>
+
+  <footer>&copy; 2026 AOBE Incorporated &middot; Laporte, Colorado</footer>
+</body>
+</html>
